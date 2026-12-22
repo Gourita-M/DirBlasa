@@ -6,6 +6,8 @@ import lombok.Setter;
 import org.finalproject.dirblasa.enums.UserRole;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "users")
