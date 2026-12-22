@@ -1,276 +1,203 @@
-# 🏠 Dir Blasa
+# Dir Blasa
 
-### Find Your Place. Find Your Roommates.
+Dir Blasa is a shared-accommodation platform focused on Morocco. The project is intended to help users discover housing, publish listings, find roommates, and communicate about available places.
 
-**Dir Blasa** is a web platform designed to simplify the search for shared accommodation in Morocco. It connects people looking for a place to live with property owners offering rooms or shared housing.
+> **Project status:** this repository currently contains the Spring Boot application shell and a JPA domain model. Controllers, repositories, services, authentication, and the frontend are not yet present in this repository.
 
-Unlike traditional accommodation platforms, Dir Blasa follows a **Map-First approach**, allowing users to discover available accommodations directly on an interactive map, explore their locations, compare prices, and find places close to universities, workplaces, and public transportation.
+## Contents
 
----
+- [Planned features](#planned-features)
+- [Current implementation](#current-implementation)
+- [Technology stack](#technology-stack)
+- [Project structure](#project-structure)
+- [Requirements](#requirements)
+- [Getting started](#getting-started)
+- [Configuration](#configuration)
+- [API documentation](#api-documentation)
+- [Domain model](#domain-model)
+- [Development roadmap](#development-roadmap)
+- [Contributing](#contributing)
 
-## 🎯 Project Overview
+## Planned features
 
-Finding shared accommodation can be challenging, especially for students, interns, and professionals moving to a new city.
+- Search and browse shared accommodations
+- Interactive map and location-based discovery
+- Listing, room, photo, and availability management
+- Filtering by price, location, amenities, and housing type
+- User profiles and role-based administration
+- Roommate requests
+- Favorites and reviews
+- Conversations and messages
+- User/listing reports and moderation
 
-Dir Blasa aims to solve this problem by providing a centralized platform where users can:
+These features describe the project direction; they should not be assumed to be implemented yet.
 
-- Discover available shared accommodations.
-- Explore properties using an interactive map.
-- Compare prices, locations, rooms, and amenities.
-- Publish and manage accommodation listings.
-- Send roommate requests to property owners.
-- Manage their profiles and accommodation requests.
+## Current implementation
 
-**Target market:** Morocco 🇲🇦
+The repository currently includes:
 
----
+- A Spring Boot 4.2.1 application configured for Java 17
+- JPA entities for users, listings, rooms, photos, requests, conversations, messages, favorites, reviews, and reports
+- String-backed enums for application statuses and preferences
+- Maven Wrapper scripts
+- A UML source image in `UML/`
+- H2 and PostgreSQL runtime dependencies
+- Validation and OpenAPI dependencies
 
-## ✨ Main Features
+The application is packaged as a WAR and has a `ServletInitializer`.
 
-### 🗺️ Interactive Map & Geolocation
-- Explore available accommodations on an interactive map.
-- Display property locations using map markers.
-- Synchronize map markers with accommodation listings.
-- Search accommodations by city, neighborhood, or location.
-- Calculate distances from universities, workplaces, and other points of interest.
-- Group nearby markers using clustering.
+## Technology stack
 
-### 🏡 Accommodation Management
-- Create, update, and delete accommodation listings.
-- Manage multiple rooms within a property.
-- Set individual room prices and availability.
-- Upload and manage property photos.
-- Manage accommodation descriptions, amenities, and locations.
-- Close listings when accommodation is fully occupied.
+| Area | Technology |
+| --- | --- |
+| Language | Java 17 |
+| Backend | Spring Boot 4.2.1 |
+| Data access | Spring Data JPA / Hibernate |
+| Validation | Spring Boot Validation |
+| API | Spring Web MVC |
+| API documentation | SpringDoc OpenAPI |
+| Databases | H2 (development), PostgreSQL (runtime) |
+| Build | Maven and Maven Wrapper |
+| Boilerplate reduction | Lombok |
 
-### 🔎 Search & Filters
-- Search by city and neighborhood.
-- Filter by minimum and maximum price.
-- Filter by room availability.
-- Filter by accommodation type.
-- Search by amenities.
-- Filter by distance from a selected location.
-- Sort by price, distance, and publication date.
+Angular, Spring Security, JWT, Docker, Leaflet, and PostGIS are referenced in the original project plans but are not configured in the current repository.
 
-### 👤 User Management
-- User registration and authentication.
-- Secure login and logout.
-- Profile management.
-- Profile photo and personal information.
-- Manage published listings.
-- Track sent and received roommate requests.
-
-### 📩 Roommate Requests
-- Send accommodation requests to property owners.
-- Accept or reject received requests.
-- Track request statuses.
-- Cancel pending requests.
-- Prevent duplicate active requests for the same listing.
-
-### 🛡️ Administration
-- Manage registered users.
-- Manage accommodation listings.
-- Review and moderate reported content.
-- Suspend or block suspicious accounts.
-- Validate or reject listings.
-
----
-
-## 🛠️ Technologies & Tools
-
-### Frontend
-| Technology | Purpose |
-|---|---|
-| Angular | Frontend framework |
-| TypeScript | Programming language |
-| Tailwind CSS | Styling and responsive UI |
-| Leaflet | Interactive maps |
-| OpenStreetMap | Map data |
-
-### Backend
-| Technology | Purpose |
-|---|---|
-| Java 17+ | Programming language |
-| Spring Boot | Backend framework |
-| Spring Web | REST API development |
-| Spring Security | Authentication and authorization |
-| Spring Data JPA | Database interaction |
-| Hibernate | ORM |
-| JWT | Token-based authentication |
-| BCrypt | Password hashing |
-| Swagger / OpenAPI | API documentation |
-
-### Database & DevOps
-| Technology | Purpose |
-|---|---|
-| PostgreSQL | Relational database |
-| PostGIS | Geospatial data management |
-| Docker | Application containerization |
-| Git | Version control |
-| GitHub | Source code management |
-
----
-
-## 🏗️ Architecture
-
-Dir Blasa follows a **Client-Server architecture** with a REST API.
+## Project structure
 
 ```text
-                 ┌─────────────────────┐
-                 │      Angular        │
-                 │      Frontend       │
-                 └──────────┬──────────┘
-                            │
-                       REST API
-                         JSON
-                            │
-                 ┌──────────▼──────────┐
-                 │     Spring Boot     │
-                 │       Backend       │
-                 ├─────────────────────┤
-                 │     Controllers     │
-                 │      Services       │
-                 │     Repositories    │
-                 │       Security      │
-                 │        DTOs         │
-                 │       Mappers       │
-                 └──────────┬──────────┘
-                            │
-                 ┌──────────▼──────────┐
-                 │     PostgreSQL      │
-                 │      + PostGIS      │
-                 └─────────────────────┘
+.
+├── UML/
+│   └── File Roug.drawio.png
+├── src/
+│   ├── main/
+│   │   ├── java/org/finalproject/dirblasa/
+│   │   │   ├── DirBlasaApplication.java
+│   │   │   ├── ServletInitializer.java
+│   │   │   ├── entity/
+│   │   │   └── enums/
+│   │   └── resources/
+│   │       └── application.properties
+│   └── test/
+│       └── java/
+├── pom.xml
+├── mvnw
+└── mvnw.cmd
 ```
 
-### Backend Structure
+## Requirements
 
-The backend uses a layered architecture to ensure separation of responsibilities and maintainability.
+- JDK 17 or newer
+- No separate Maven installation is required when using the Maven Wrapper
+- PostgreSQL, if you choose to run with PostgreSQL instead of H2
+
+## Getting started
+
+Clone the repository and enter the project directory:
+
+```bash
+git clone <repository-url>
+cd DirBlasa
+```
+
+Run tests:
+
+```bash
+./mvnw test
+```
+
+Start the application:
+
+```bash
+./mvnw spring-boot:run
+```
+
+On Windows, use `mvnw.cmd` instead:
+
+```bat
+mvnw.cmd test
+mvnw.cmd spring-boot:run
+```
+
+### Current build note
+
+The Maven build is currently blocked by missing collection imports in `entity/User.java`. Once `List` and `ArrayList` are imported, rerun `./mvnw test` before starting the application.
+
+The repository also has only `spring.application.name=DirBlasa` in `application.properties`, so no application-specific datasource or JPA settings are currently configured.
+
+## Configuration
+
+The default application configuration is:
+
+```properties
+spring.application.name=DirBlasa
+```
+
+Spring Boot will use its normal auto-configuration for the available dependencies. For a reproducible environment, add and document datasource and Hibernate settings when database behavior is finalized.
+
+For example, PostgreSQL settings can be supplied through environment variables or a profile-specific `application-*.properties` file:
+
+```properties
+spring.datasource.url=jdbc:postgresql://localhost:5432/dirblasa
+spring.datasource.username=<database-user>
+spring.datasource.password=<database-password>
+spring.jpa.hibernate.ddl-auto=update
+```
+
+Do not commit real credentials. Prefer environment variables or a local, ignored configuration file.
+
+## API documentation
+
+The project includes `springdoc-openapi-starter-webmvc-ui`. When a compatible Spring Web application is running, OpenAPI UI will normally be available at:
 
 ```text
-src/main/java/org/dirblasa/
-│
-├── controller/
-├── service/
-├── repository/
-├── entity/
-├── dto/
-├── mapper/
-├── security/
-├── exception/
-└── config/
+http://localhost:8080/swagger-ui/index.html
 ```
 
----
+The exact availability and path can change with dependency versions and application configuration.
 
-## 🗄️ Database Design
+## Domain model
 
-The main database entities include:
+The main entities are:
 
-| Entity | Description |
-|---|---|
-| User | User accounts and profiles |
-| Listing | Accommodation listings |
-| Room | Rooms associated with a listing |
-| ListingPhoto | Accommodation photos |
-| RoommateRequest | Accommodation requests |
-| Conversation | Conversations between users |
-| Message | Messages exchanged between users |
-| Favorite | Saved accommodation listings |
-| Review | User reviews and ratings |
-| Report | Reports concerning users or content |
+| Entity | Responsibility |
+| --- | --- |
+| `User` | Account/profile and relationships to project resources |
+| `Listing` | Accommodation offered by a user |
+| `Room` | Room belonging to a listing |
+| `ListingPhoto` | Photo associated with a listing |
+| `RoommateRequest` | Request sent by a user for a listing |
+| `Conversation` | Conversation and its participants |
+| `Message` | Message sent within a conversation |
+| `Favorite` | Listing saved by a user |
+| `Review` | Rating/comment from one user to another |
+| `Report` | Report of a user or listing |
 
-**Geospatial data:** PostgreSQL with PostGIS is used to support location-based searches, distance calculations, and spatial queries.
+The UML reference is available at [UML/File Roug.drawio.png](UML/File%20Roug.drawio.png).
 
----
+Enums include user roles, listing/room/request status, housing type, gender preference, location visibility, report status, and report target type.
 
-## 🔐 Security
+## Development roadmap
 
-Security is handled at the backend level using Spring Security.
+- [ ] Resolve the current domain-model compilation issue
+- [ ] Finalize and document entity/UML consistency
+- [ ] Add JPA repositories
+- [ ] Add application services and REST controllers
+- [ ] Define DTOs and validation rules
+- [ ] Configure authentication and authorization
+- [ ] Add database profiles and migrations
+- [ ] Implement OpenAPI-ready endpoints
+- [ ] Add unit and integration tests
+- [ ] Add a frontend or document the intended frontend stack
+- [ ] Implement map and geospatial features
 
-Main security measures:
+## Contributing
 
-- JWT-based authentication.
-- BCrypt password hashing.
-- Role-based access control.
-- Request validation.
-- Resource ownership verification.
-- Protection of personal information.
-- Restricted access to accommodation requests and conversations.
-- File upload validation.
-- HTTPS for production environments.
+1. Create a branch for your change.
+2. Keep changes focused and follow the existing package structure.
+3. Add or update tests for behavior changes.
+4. Run `./mvnw test` or `mvnw.cmd test`.
+5. Open a pull request with a concise description of the change.
 
----
+## License
 
-## 🚀 Development Roadmap
-
-The project is organized into three development phases.
-
-### Phase 1 — MVP
-- [x] Project requirements and technical specifications.
-- [ ] User registration and authentication.
-- [ ] User profile management.
-- [ ] Accommodation listing management.
-- [ ] Room management.
-- [ ] Property photo management.
-- [ ] Interactive map and geolocation.
-- [ ] Search and filtering system.
-- [ ] Roommate requests.
-- [ ] Basic administration and moderation.
-
-### Phase 2 — Communication & Trust
-- [ ] Internal messaging system.
-- [ ] Favorites management.
-- [ ] User reviews and ratings.
-- [ ] Reporting system.
-- [ ] Notifications.
-- [ ] Profile verification.
-- [ ] Enhanced user dashboard.
-
-### Phase 3 — Advanced Features
-- [ ] Advanced geospatial search using PostGIS.
-- [ ] Search around universities and workplaces.
-- [ ] Accommodation recommendations.
-- [ ] Search statistics and optimization.
-- [ ] Advanced notification system.
-
----
-
-## 👥 User Roles
-
-Dir Blasa supports three main actors:
-
-| Role | Permissions |
-|---|---|
-| Visitor | Browse publicly available accommodation listings |
-| Registered User | Manage profiles, publish listings, and send roommate requests |
-| Administrator | Manage users, listings, and reported content |
-
-A registered user can simultaneously search for accommodation and publish their own listings.
-
----
-
-## 📌 Project Goals
-
-The main objectives of Dir Blasa are:
-
-- Centralize shared accommodation listings in Morocco.
-- Make accommodation discovery easier through geolocation.
-- Help users find housing within their budget.
-- Improve transparency when comparing properties.
-- Simplify communication between property owners and potential roommates.
-- Provide a secure and user-friendly accommodation platform.
-
----
-
-## 👨‍💻 Author
-
-**Developed as part of the SIMPLON / YOUCODE training program.**
-
-Academic Supervisor: Ms. Latifa AMOUGUAY
-
----
-
-## 📄 License
-
-This project is currently developed for educational purposes.
-
+No license has been specified for this repository yet.
